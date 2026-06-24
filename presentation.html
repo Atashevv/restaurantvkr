@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ВКР — RESTOSYSTEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;background:#0a0a0f;color:#e2e8f0}
+
+/* Slide container */
+.slides{display:flex;transition:transform 0.7s cubic-bezier(.4,0,.2,1);height:100%}
+.slide{min-width:100vw;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 80px;position:relative;overflow:hidden}
+
+/* Backgrounds */
+.slide::before{content:'';position:absolute;inset:0;opacity:0.08;background:radial-gradient(ellipse at 30% 20%,#14b8a6 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,#6366f1 0%,transparent 50%);z-index:0}
+.slide>*{position:relative;z-index:1}
+
+/* Grid dots */
+.slide::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:30px 30px;z-index:0}
+
+/* Typography */
+h1{font-size:3rem;font-weight:800;background:linear-gradient(135deg,#14b8a6,#06b6d4,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;line-height:1.2}
+h2{font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,#14b8a6,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:28px}
+h3{font-size:1.1rem;font-weight:600;color:#5eead4;margin-bottom:10px;text-transform:uppercase;letter-spacing:2px}
+p{font-size:1.15rem;color:#94a3b8;line-height:1.7;max-width:900px}
+
+/* Cards */
+.card-grid{display:grid;gap:20px;width:100%;max-width:1100px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g4{grid-template-columns:1fr 1fr 1fr 1fr}
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:28px;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(20,184,166,0.3)}
+.card .icon{font-size:2rem;margin-bottom:12px}
+.card h4{font-size:1.05rem;font-weight:600;color:#e2e8f0;margin-bottom:8px}
+.card p{font-size:0.92rem;color:#64748b;line-height:1.6}
+
+/* Tags / badges */
+.tag{display:inline-block;padding:4px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;margin:3px}
+.t-teal{background:rgba(20,184,166,0.15);color:#5eead4;border:1px solid rgba(20,184,166,0.25)}
+.t-violet{background:rgba(99,102,241,0.15);color:#a5b4fc;border:1px solid rgba(99,102,241,0.25)}
+.t-amber{background:rgba(245,158,11,0.15);color:#fcd34d;border:1px solid rgba(245,158,11,0.25)}
+.t-rose{background:rgba(244,63,94,0.15);color:#fda4af;border:1px solid rgba(244,63,94,0.25)}
+.t-emerald{background:rgba(16,185,129,0.15);color:#6ee7b7;border:1px solid rgba(16,185,129,0.25)}
+.t-blue{background:rgba(59,130,246,0.15);color:#93c5fd;border:1px solid rgba(59,130,246,0.25)}
+
+/* List */
+.feat-list{list-style:none;max-width:900px}
+.feat-list li{padding:10px 0;font-size:1.05rem;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:12px}
+.feat-list li::before{content:'✓';color:#14b8a6;font-weight:700;font-size:1.2rem}
+
+/* Table */
+.comp-table{width:100%;max-width:1000px;border-collapse:collapse;font-size:0.95rem}
+.comp-table th{text-align:left;padding:12px 16px;color:#5eead4;font-weight:600;border-bottom:2px solid rgba(20,184,166,0.2);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px}
+.comp-table td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.04);color:#cbd5e1}
+.comp-table tr:hover td{background:rgba(20,184,166,0.04)}
+.yes{color:#34d399;font-weight:600}
+.no{color:#f87171;font-weight:600}
+.partial{color:#fbbf24;font-weight:600}
+
+/* Architecture diagram */
+.arch{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center}
+.arch-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 28px;text-align:center;min-width:160px}
+.arch-box.highlight{border-color:rgba(20,184,166,0.4);background:rgba(20,184,166,0.06)}
+.arch-box h4{font-size:0.95rem;color:#e2e8f0;margin-bottom:6px}
+.arch-box p{font-size:0.8rem;color:#64748b}
+.arch-arrow{font-size:1.5rem;color:#14b8a6}
+
+/* Navigation */
+.nav{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;z-index:100;background:rgba(10,10,15,0.85);border:1px solid rgba(255,255,255,0.08);border-radius:50px;padding:10px 24px;backdrop-filter:blur(20px)}
+.nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:#e2e8f0;font-size:1.1rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.nav button:hover{background:rgba(20,184,166,0.2);border-color:#14b8a6}
+.dots{display:flex;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.15);transition:all .3s;cursor:pointer}
+.dot.active{background:#14b8a6;width:24px;border-radius:4px}
+.page-num{font-size:0.85rem;color:#64748b;font-weight:500;min-width:50px;text-align:center}
+
+/* Flow diagram */
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.flow-step{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px 18px;font-size:0.85rem;color:#cbd5e1;font-weight:500}
+.flow-step.active-step{border-color:rgba(20,184,166,0.4);background:rgba(20,184,166,0.08);color:#5eead4}
+.flow-arrow{color:#475569;font-size:1rem}
+
+/* Subtitle */
+.subtitle{font-size:1.3rem;color:#64748b;font-weight:400;margin-bottom:32px;max-width:750px;text-align:center}
+
+/* Center */
+.center{text-align:center;display:flex;flex-direction:column;align-items:center}
+
+/* Columns */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;width:100%;max-width:1100px;align-items:start}
+.col-title{font-size:0.85rem;text-transform:uppercase;letter-spacing:2px;color:#5eead4;font-weight:600;margin-bottom:16px}
+
+/* Stack row */
+.stack-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+
+/* Conclusion */
+.conclusion-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px}
+.conclusion-card{background:linear-gradient(135deg,rgba(20,184,166,0.08),rgba(99,102,241,0.08));border:1px solid rgba(20,184,166,0.15);border-radius:16px;padding:24px;text-align:center}
+.conclusion-card .big-num{font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,#14b8a6,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.conclusion-card p{font-size:0.9rem;color:#94a3b8;margin-top:6px}
+
+/* Q&A section label */
+.qa-badge{display:inline-block;padding:6px 20px;border-radius:24px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;background:rgba(244,63,94,0.12);color:#fda4af;border:1px solid rgba(244,63,94,0.25);margin-bottom:20px}
+
+/* Security layers */
+.layer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;width:100%;max-width:1100px}
+.layer-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.layer-card:hover{transform:translateY(-3px);border-color:rgba(20,184,166,0.3)}
+.layer-card .layer-num{position:absolute;top:10px;right:14px;font-size:0.7rem;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:1px}
+.layer-card .layer-icon{font-size:1.6rem;margin-bottom:8px}
+.layer-card h4{font-size:0.95rem;font-weight:600;color:#e2e8f0;margin-bottom:6px}
+.layer-card p{font-size:0.82rem;color:#64748b;line-height:1.5}
+.layer-card code{font-size:0.75rem;background:rgba(20,184,166,0.1);color:#5eead4;padding:2px 6px;border-radius:4px;font-family:'Courier New',monospace}
+
+/* ABC steps */
+.abc-steps{display:flex;gap:16px;width:100%;max-width:1100px;margin-bottom:24px}
+.abc-step{flex:1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px;position:relative}
+.abc-step .step-num{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;font-size:0.8rem;font-weight:700;margin-bottom:10px}
+.abc-step h4{font-size:0.9rem;font-weight:600;color:#e2e8f0;margin-bottom:6px}
+.abc-step p{font-size:0.82rem;color:#64748b;line-height:1.5}
+.abc-cat{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:10px;font-size:0.85rem;font-weight:600;margin:3px}
+.abc-a{background:rgba(16,185,129,0.12);color:#6ee7b7;border:1px solid rgba(16,185,129,0.25)}
+.abc-b{background:rgba(245,158,11,0.12);color:#fcd34d;border:1px solid rgba(245,158,11,0.25)}
+.abc-c{background:rgba(244,63,94,0.12);color:#fda4af;border:1px solid rgba(244,63,94,0.25)}
+
+/* WS flow diagram */
+.ws-flow{display:flex;align-items:stretch;gap:10px;width:100%;max-width:1100px;margin-bottom:24px;flex-wrap:wrap;justify-content:center}
+.ws-node{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 20px;text-align:center;min-width:130px;display:flex;flex-direction:column;justify-content:center}
+.ws-node.ws-highlight{border-color:rgba(59,130,246,0.4);background:rgba(59,130,246,0.06)}
+.ws-node h4{font-size:0.85rem;color:#e2e8f0;margin-bottom:4px;font-weight:600}
+.ws-node p{font-size:0.75rem;color:#64748b}
+.ws-arrow{display:flex;align-items:center;font-size:1.2rem;color:#3b82f6;font-weight:700}
+.ws-events{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;width:100%;max-width:1100px}
+.ws-event{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:16px;text-align:center}
+.ws-event .ev-name{font-size:0.85rem;font-weight:600;margin-bottom:6px;font-family:'Courier New',monospace}
+.ws-event p{font-size:0.8rem;color:#64748b}
+.ws-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:700px;margin-top:20px}
+.ws-compare-card{border-radius:12px;padding:18px;text-align:center}
+.ws-compare-card.old{background:rgba(244,63,94,0.06);border:1px solid rgba(244,63,94,0.2)}
+.ws-compare-card.new{background:rgba(20,184,166,0.06);border:1px solid rgba(20,184,166,0.2)}
+.ws-compare-card h4{font-size:0.9rem;font-weight:600;margin-bottom:6px}
+.ws-compare-card .big{font-size:1.8rem;font-weight:800;margin-bottom:4px}
+.ws-compare-card p{font-size:0.8rem;color:#64748b}
+</style>
+</head>
+<body>
+
+<div class="slides" id="slides">
+
+<!-- SLIDE 1: Титульный -->
+<div class="slide center">
+  <h3>Выпускная квалификационная работа</h3>
+  <h1 style="font-size:3.2rem;margin-bottom:20px">Разработка веб-системы<br>автоматизации управления<br>рестораном</h1>
+  <p style="font-size:1.2rem;margin-bottom:32px">Система «RESTOSYSTEM» — полнофункциональная платформа для управления всеми бизнес-процессами ресторана в реальном времени</p>
+  <div class="stack-row" style="justify-content:center">
+    <span class="tag t-teal">Django REST</span>
+    <span class="tag t-violet">React</span>
+    <span class="tag t-amber">PostgreSQL</span>
+    <span class="tag t-blue">WebSocket</span>
+    <span class="tag t-emerald">Docker</span>
+    <span class="tag t-rose">PWA</span>
+  </div>
+  <p style="margin-top:40px;font-size:1rem;color:#475569">Выполнил: Аташев &nbsp;|&nbsp; 2026</p>
+</div>
+
+<!-- SLIDE 2: Цель работы -->
+<div class="slide center">
+  <h3>Цель и задачи</h3>
+  <h2>Цель работы</h2>
+  <p style="font-size:1.2rem;text-align:center;margin-bottom:36px">Разработать комплексную веб-систему автоматизации ресторанного бизнеса, объединяющую управление заказами, кухней, персоналом, финансами и аналитикой в едином интерфейсе</p>
+  <div class="card-grid g4">
+    <div class="card"><div class="icon">🎯</div><h4>Автоматизация</h4><p>Исключить ручные процессы приёма и обработки заказов</p></div>
+    <div class="card"><div class="icon">⚡</div><h4>Real-time</h4><p>Мгновенная связь между залом и кухней через WebSocket</p></div>
+    <div class="card"><div class="icon">📊</div><h4>Аналитика</h4><p>ABC-анализ меню, KPI сотрудников, P&L отчёты</p></div>
+    <div class="card"><div class="icon">🔒</div><h4>Безопасность</h4><p>JWT в HttpOnly cookies, ролевой доступ (RBAC)</p></div>
+  </div>
+</div>
+
+<!-- SLIDE 3: Преимущества -->
+<div class="slide center">
+  <h3>Конкурентный анализ</h3>
+  <h2>Преимущества перед конкурентами</h2>
+  <table class="comp-table">
+    <thead>
+      <tr><th>Критерий</th><th>iiko</th><th>R-Keeper</th><th>Poster</th><th style="color:#14b8a6">RESTOSYSTEM</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Стоимость</td><td class="no">от 5 000 ₽/мес</td><td class="no">от 3 000 ₽/мес</td><td class="partial">от 1 290 ₽/мес</td><td class="yes">Бесплатно (свой хостинг)</td></tr>
+      <tr><td>Открытый код</td><td class="no">Нет</td><td class="no">Нет</td><td class="no">Нет</td><td class="yes">Да — полная кастомизация</td></tr>
+      <tr><td>Real-time кухня (WS)</td><td class="partial">Через допмодуль</td><td class="partial">Ограничено</td><td class="no">Нет</td><td class="yes">WebSocket из коробки</td></tr>
+      <tr><td>ABC-анализ меню</td><td class="yes">Да</td><td class="partial">Базовый</td><td class="no">Нет</td><td class="yes">Полный (A/B/C + графики)</td></tr>
+      <tr><td>PWA / Offline</td><td class="no">Нет</td><td class="no">Нет</td><td class="partial">Частично</td><td class="yes">PWA + UUID offline</td></tr>
+      <tr><td>Зависимость от вендора</td><td class="no">Высокая</td><td class="no">Высокая</td><td class="no">Средняя</td><td class="yes">Нет — свой сервер</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SLIDE 4: Архитектура -->
+<div class="slide center">
+  <h3>Техническая реализация</h3>
+  <h2>Архитектура системы</h2>
+  <div class="arch" style="margin-bottom:32px">
+    <div class="arch-box highlight"><h4>🖥️ Frontend</h4><p>React + TypeScript<br>Vite + TailwindCSS</p></div>
+    <span class="arch-arrow">⟷</span>
+    <div class="arch-box highlight"><h4>🔌 API Gateway</h4><p>Nginx<br>SSL + Reverse Proxy</p></div>
+    <span class="arch-arrow">⟷</span>
+    <div class="arch-box highlight"><h4>⚙️ Backend</h4><p>Django REST<br>Daphne (ASGI)</p></div>
+    <span class="arch-arrow">⟷</span>
+    <div class="arch-box"><h4>🗄️ PostgreSQL</h4><p>UUID ключи<br>Soft delete</p></div>
+  </div>
+  <div class="arch">
+    <div class="arch-box"><h4>📡 WebSocket</h4><p>Django Channels<br>Real-time кухня</p></div>
+    <span class="arch-arrow">⟷</span>
+    <div class="arch-box"><h4>🔴 Redis</h4><p>Кэш + Брокер<br>Channels Layer</p></div>
+    <span class="arch-arrow">⟷</span>
+    <div class="arch-box"><h4>⏰ Celery</h4><p>Фоновые задачи<br>Ежедневные отчёты</p></div>
+    <span class="arch-arrow">⟷</span>
+    <div class="arch-box"><h4>🐳 Docker</h4><p>6 контейнеров<br>Compose оркестрация</p></div>
+  </div>
+</div>
+
+<!-- SLIDE 5: Модули системы -->
+<div class="slide center">
+  <h3>Функциональность</h3>
+  <h2>Модули системы</h2>
+  <div class="card-grid g3">
+    <div class="card"><div class="icon">🍽️</div><h4>POS-касса</h4><p>Карта столов, формирование заказов, выбор блюд, оплата (нал/карта/QR), split bill</p></div>
+    <div class="card"><div class="icon">👨‍🍳</div><h4>Кухонный экран</h4><p>Kanban-доска: Ожидают → Готовятся → На раздаче. Real-time через WebSocket</p></div>
+    <div class="card"><div class="icon">📋</div><h4>Меню</h4><p>Категории, блюда, модификаторы (размер, соус), фото, себестоимость</p></div>
+    <div class="card"><div class="icon">👥</div><h4>Персонал</h4><p>5 ролей (RBAC), учёт смен, KPI: заказы, средний чек, чаевые</p></div>
+    <div class="card"><div class="icon">💰</div><h4>Финансы</h4><p>Выручка, расходы, P&L отчёт, зарплаты, скидки, история платежей</p></div>
+    <div class="card"><div class="icon">📈</div><h4>Аналитика</h4><p>ABC-анализ, тренды продаж, тепловая карта по часам, топ блюд</p></div>
+  </div>
+</div>
+
+<!-- SLIDE 6: Жизненный цикл заказа -->
+<div class="slide center">
+  <h3>Бизнес-процесс</h3>
+  <h2>Жизненный цикл заказа</h2>
+  <div class="flow" style="margin-bottom:40px">
+    <div class="flow-step active-step">👤 Официант<br><small>Выбирает стол</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step active-step">📝 Заказ<br><small>Добавляет блюда</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step active-step">📡 WebSocket<br><small>Мгновенно на кухню</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step active-step">👨‍🍳 Повар<br><small>Готовит блюда</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step active-step">✅ Подача<br><small>Уведомление</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step active-step">💳 Оплата<br><small>Нал / Карта / QR</small></div>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="col-title">Статусы заказа</div>
+      <div class="flow" style="justify-content:flex-start">
+        <div class="flow-step" style="border-color:rgba(245,158,11,0.4);color:#fcd34d">Новый</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step" style="border-color:rgba(59,130,246,0.4);color:#93c5fd">Готовится</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step" style="border-color:rgba(16,185,129,0.4);color:#6ee7b7">Готов</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step" style="border-color:rgba(20,184,166,0.4);color:#5eead4">Оплачен</div>
+      </div>
+    </div>
+    <div>
+      <div class="col-title">Статусы позиции</div>
+      <div class="flow" style="justify-content:flex-start">
+        <div class="flow-step" style="border-color:rgba(245,158,11,0.4);color:#fcd34d">Ожидает</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step" style="border-color:rgba(59,130,246,0.4);color:#93c5fd">Готовится</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step" style="border-color:rgba(16,185,129,0.4);color:#6ee7b7">Готово</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step" style="border-color:rgba(168,85,247,0.4);color:#c4b5fd">Подано</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: Безопасность и технологии -->
+<div class="slide center">
+  <h3>Безопасность и стек</h3>
+  <h2>Ключевые решения</h2>
+  <div class="two-col">
+    <div>
+      <div class="col-title">🔒 Безопасность</div>
+      <ul class="feat-list">
+        <li>JWT токены в HttpOnly cookies — защита от XSS</li>
+        <li>UUID ключи — невозможно перебрать ID</li>
+        <li>Object-level permissions — RBAC на уровне записей</li>
+        <li>SSL/TLS шифрование (Nginx)</li>
+        <li>SameSite cookies — защита от CSRF</li>
+        <li>Снапшот цены при создании заказа</li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-title">🛠️ Технологический стек</div>
+      <div style="margin-bottom:16px">
+        <p style="font-size:0.85rem;color:#5eead4;margin-bottom:8px;font-weight:600">Backend</p>
+        <div class="stack-row">
+          <span class="tag t-teal">Python 3.11</span>
+          <span class="tag t-teal">Django 4.2</span>
+          <span class="tag t-teal">DRF</span>
+          <span class="tag t-teal">Channels</span>
+          <span class="tag t-teal">Celery</span>
+        </div>
+      </div>
+      <div style="margin-bottom:16px">
+        <p style="font-size:0.85rem;color:#a5b4fc;margin-bottom:8px;font-weight:600">Frontend</p>
+        <div class="stack-row">
+          <span class="tag t-violet">React 18</span>
+          <span class="tag t-violet">TypeScript</span>
+          <span class="tag t-violet">Vite</span>
+          <span class="tag t-violet">Zustand</span>
+          <span class="tag t-violet">Recharts</span>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:0.85rem;color:#fcd34d;margin-bottom:8px;font-weight:600">Инфраструктура</p>
+        <div class="stack-row">
+          <span class="tag t-amber">PostgreSQL</span>
+          <span class="tag t-amber">Redis</span>
+          <span class="tag t-amber">Docker</span>
+          <span class="tag t-amber">Nginx</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: Заключение -->
+<div class="slide center">
+  <h3>Итоги</h3>
+  <h2>Результаты работы</h2>
+  <div class="conclusion-grid" style="margin-bottom:36px">
+    <div class="conclusion-card"><div class="big-num">5</div><p>Бизнес-модулей:<br>Заказы, Меню, Персонал, Финансы, Аналитика</p></div>
+    <div class="conclusion-card"><div class="big-num">36+</div><p>REST API endpoints<br>с версионированием /api/v1/</p></div>
+    <div class="conclusion-card"><div class="big-num">5</div><p>Ролей доступа<br>Admin, Manager, Waiter, Cashier, Cook</p></div>
+    <div class="conclusion-card"><div class="big-num">6</div><p>Docker-контейнеров<br>Полная контейнеризация</p></div>
+  </div>
+  <p style="text-align:center;font-size:1.15rem;max-width:850px">Система «RESTOSYSTEM» покрывает все ключевые процессы ресторанного бизнеса — от приёма заказов до бизнес-аналитики — и готова к масштабированию: PWA, мобильное приложение, десктоп-версия</p>
+  <p style="margin-top:32px;font-size:1.1rem;color:#14b8a6;font-weight:600">Спасибо за внимание!</p>
+</div>
+
+<!-- SLIDE 9: Q&A — 6 уровней безопасности -->
+<div class="slide center">
+  <span class="qa-badge">Вопрос комиссии</span>
+  <h2>6 уровней безопасности</h2>
+  <div class="layer-grid">
+    <div class="layer-card">
+      <span class="layer-num">Уровень 1</span>
+      <div class="layer-icon">🔐</div>
+      <h4>JWT в HttpOnly Cookies</h4>
+      <p>Токен <code>access_token</code> хранится в cookie с флагами <code>HttpOnly</code>, <code>SameSite=Lax</code>, <code>Secure</code>.<br>JS не может прочитать → <strong style="color:#5eead4">защита от XSS</strong></p>
+    </div>
+    <div class="layer-card">
+      <span class="layer-num">Уровень 2</span>
+      <div class="layer-icon">🛡️</div>
+      <h4>RBAC — 5 ролей</h4>
+      <p>4 класса permissions:<br><code>IsAdminOnly</code>, <code>IsAdminOrManager</code>, <code>IsWaiterOwner</code>, <code>IsCookOrAbove</code>.<br><strong style="color:#5eead4">Object-level</strong> — официант видит только свои заказы</p>
+    </div>
+    <div class="layer-card">
+      <span class="layer-num">Уровень 3</span>
+      <div class="layer-icon">🔑</div>
+      <h4>UUID первичные ключи</h4>
+      <p><code>uuid.uuid4()</code> вместо auto-increment.<br>Невозможно перебрать ID → <strong style="color:#5eead4">защита от IDOR</strong></p>
+    </div>
+    <div class="layer-card">
+      <span class="layer-num">Уровень 4</span>
+      <div class="layer-icon">🌐</div>
+      <h4>Nginx Security Headers</h4>
+      <p><code>X-Frame-Options</code>, <code>X-Content-Type-Options</code>, <code>X-XSS-Protection</code>, <code>Referrer-Policy</code><br>→ <strong style="color:#5eead4">защита от clickjacking</strong></p>
+    </div>
+    <div class="layer-card">
+      <span class="layer-num">Уровень 5</span>
+      <div class="layer-icon">💳</div>
+      <h4>Снапшот цен</h4>
+      <p>При создании <code>OrderItem</code> цена фиксируется.<br>Изменение цены в меню не влияет на ранее созданные заказы → <strong style="color:#5eead4">целостность платежей</strong></p>
+    </div>
+    <div class="layer-card">
+      <span class="layer-num">Уровень 6</span>
+      <div class="layer-icon">📡</div>
+      <h4>WS-аутентификация</h4>
+      <p>Кастомный <code>TokenAuthMiddleware</code> извлекает JWT из cookies для WebSocket-подключений.<br>Браузер не передаёт Authorization header при WS-хендшейке</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: Q&A — ABC-анализ -->
+<div class="slide center">
+  <span class="qa-badge">Вопрос комиссии</span>
+  <h2>Как работает ABC-анализ?</h2>
+  <div class="abc-steps">
+    <div class="abc-step">
+      <div class="step-num" style="background:rgba(20,184,166,0.15);color:#5eead4">1</div>
+      <h4>Агрегация</h4>
+      <p>Из <strong>OrderItem</strong> оплаченных заказов за период вычисляется выручка каждого блюда: <code>price × quantity</code></p>
+    </div>
+    <div class="abc-step">
+      <div class="step-num" style="background:rgba(99,102,241,0.15);color:#a5b4fc">2</div>
+      <h4>Сортировка</h4>
+      <p>Блюда ранжируются по вкладу в общую выручку <strong>по убыванию</strong></p>
+    </div>
+    <div class="abc-step">
+      <div class="step-num" style="background:rgba(245,158,11,0.15);color:#fcd34d">3</div>
+      <h4>Кумулятивный %</h4>
+      <p>Для каждого блюда считается <strong>накопительный процент</strong> от общей выручки</p>
+    </div>
+    <div class="abc-step">
+      <div class="step-num" style="background:rgba(244,63,94,0.15);color:#fda4af">4</div>
+      <h4>Классификация</h4>
+      <p>Присвоение категории по порогам:<br><strong>A ≤ 80%</strong>, <strong>B ≤ 95%</strong>, <strong>C &gt; 95%</strong></p>
+    </div>
+  </div>
+  <div style="margin-bottom:24px">
+    <span class="abc-cat abc-a">🟢 A — Хиты меню (≤80% выручки)</span>
+    <span class="abc-cat abc-b">🟡 B — Средние (80–95%)</span>
+    <span class="abc-cat abc-c">🔴 C — Аутсайдеры (&gt;95%)</span>
+  </div>
+  <div class="two-col" style="max-width:1000px">
+    <div>
+      <div class="col-title">📊 API Endpoint</div>
+      <p style="font-size:0.9rem"><code style="color:#5eead4;background:rgba(20,184,166,0.1);padding:4px 10px;border-radius:6px;font-size:0.85rem">GET /api/v1/analytics/abc/?from=2026-01-01&to=2026-05-31</code></p>
+      <p style="font-size:0.85rem;margin-top:8px">Возвращает <strong>items[]</strong> с полями: name, total_revenue, revenue_pct, cumulative_pct, category + <strong>summary</strong> по A/B/C</p>
+    </div>
+    <div>
+      <div class="col-title">⏰ Celery-снимки</div>
+      <p style="font-size:0.9rem">Модель <code style="color:#5eead4;background:rgba(20,184,166,0.1);padding:4px 10px;border-radius:6px;font-size:0.85rem">SalesReport.abc_data</code> (JSONField)</p>
+      <p style="font-size:0.85rem;margin-top:8px">Результаты ABC-анализа <strong>сохраняются каждую ночь</strong> → динамика категорий блюд по дням</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 11: Q&A — WebSocket-взаимодействие -->
+<div class="slide center">
+  <span class="qa-badge">Вопрос комиссии</span>
+  <h2>WebSocket-взаимодействие для кухни</h2>
+  <div class="ws-flow">
+    <div class="ws-node"><h4>👤 Официант</h4><p>POS-касса</p></div>
+    <span class="ws-arrow">→</span>
+    <div class="ws-node"><h4>📡 REST API</h4><p>POST /orders/</p></div>
+    <span class="ws-arrow">→</span>
+    <div class="ws-node ws-highlight"><h4>⚙️ Django View</h4><p>channel_layer<br>.group_send()</p></div>
+    <span class="ws-arrow">→</span>
+    <div class="ws-node" style="border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.06)"><h4>🔴 Redis</h4><p>Channel Layer<br>Pub/Sub</p></div>
+    <span class="ws-arrow">→</span>
+    <div class="ws-node ws-highlight"><h4>📡 Consumer</h4><p>KitchenConsumer<br>группа "kitchen"</p></div>
+    <span class="ws-arrow">→</span>
+    <div class="ws-node"><h4>👨‍🍳 Кухня</h4><p>Kanban-доска</p></div>
+  </div>
+  <div class="ws-events">
+    <div class="ws-event">
+      <div class="ev-name" style="color:#34d399">new_order</div>
+      <p>Официант создал новый заказ → мгновенно на кухне</p>
+    </div>
+    <div class="ws-event">
+      <div class="ev-name" style="color:#60a5fa">new_order_items</div>
+      <p>Добавлены блюда в существующий заказ</p>
+    </div>
+    <div class="ws-event">
+      <div class="ev-name" style="color:#fbbf24">item_status_changed</div>
+      <p>Повар изменил статус позиции → уведомление официанту</p>
+    </div>
+  </div>
+  <div class="ws-compare">
+    <div class="ws-compare-card old">
+      <h4 style="color:#fda4af">❌ Polling (без WS)</h4>
+      <div class="big" style="color:#f87171">5–10 сек</div>
+      <p>Задержка + ~12 запросов/мин на экран</p>
+    </div>
+    <div class="ws-compare-card new">
+      <h4 style="color:#5eead4">✅ WebSocket (push)</h4>
+      <div class="big" style="color:#14b8a6">&lt; 100 мс</div>
+      <p>Мгновенно + 0 лишних запросов</p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <button id="prev" onclick="go(-1)">←</button>
+  <div class="dots" id="dots"></div>
+  <span class="page-num" id="pageNum">1 / 8</span>
+  <button id="next" onclick="go(1)">→</button>
+</div>
+
+<script>
+const total=11;let cur=0;
+const slides=document.getElementById('slides');
+const dots=document.getElementById('dots');
+const pageNum=document.getElementById('pageNum');
+
+for(let i=0;i<total;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dots.appendChild(d)}
+
+function goTo(n){cur=Math.max(0,Math.min(total-1,n));slides.style.transform=`translateX(-${cur*100}vw)`;document.querySelectorAll('.dot').forEach((d,i)=>d.className='dot'+(i===cur?' active':''));pageNum.textContent=`${cur+1} / ${total}`}
+function go(d){goTo(cur+d)}
+
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1)});
+
+let tx=0;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?go(1):go(-1)}});
+</script>
+
+</body>
+</html>

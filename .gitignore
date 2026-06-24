@@ -1,0 +1,53 @@
+# Environment files
+.env
+.env.prod
+.env.production
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.pytest_cache/
+celerybeat-schedule
+db.sqlite3
+
+# Node.js
+node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Binary files
+*.exe
+
+# Media uploads (if large)
+backend/media/
+
+# VKR documents (personal/large files)
+*.docx
+*.pptx
+
+# Misc scripts/debug files
+plink.exe
+pscp.exe
+ts_errors.txt
+
+# Gemini
+.gemini/

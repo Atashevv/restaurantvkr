@@ -1,0 +1,16 @@
+Django==4.2
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+django-filter
+channels
+channels-redis
+daphne
+celery
+redis
+psycopg2-binary
+python-decouple
+pytest-django
+pytest-cov
+factory-boy
+Pillow
